@@ -71,6 +71,61 @@ export class LineMessagingService {
     const ok = await this.pushTextMessage(targetUserId, replyText);
     return { dispatchedViaApi: ok, previewMessage: replyText };
   }
+
+  async replyTextMessage(replyToken: string, text: string): Promise<boolean> {
+    if (!this.channelAccessToken || !replyToken) {
+      return false;
+    }
+
+    try {
+      const response = await fetch(
+        "https://api.line.me/v2/bot/message/reply",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${this.channelAccessToken}`,
+          },
+          body: JSON.stringify({
+            replyToken,
+            messages: [{ type: "text", text }],
+          }),
+        }
+      );
+      return response.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async getUserDisplayName(userId: string): Promise<string> {
+    const fallback = "ลูกค้า LINE";
+    if (!this.channelAccessToken || !userId) {
+      return fallback;
+    }
+
+    try {
+      const response = await fetch(
+        `https://api.line.me/v2/bot/profile/${encodeURIComponent(userId)}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${this.channelAccessToken}`,
+          },
+        }
+      );
+      if (!response.ok) {
+        return fallback;
+      }
+      const data = (await response.json()) as { displayName?: unknown };
+      return typeof data.displayName === "string" &&
+        data.displayName.trim().length > 0
+        ? data.displayName.trim()
+        : fallback;
+    } catch {
+      return fallback;
+    }
+  }
 }
 
 export const lineMessagingService = new LineMessagingService();
