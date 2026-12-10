@@ -2,7 +2,6 @@
 
 import { MessageSquareWarning } from "lucide-react";
 import type { IssueTicket } from "@/lib/validations/ticket.schema";
-import { useLiffProfile } from "@/hooks/use-liff-profile";
 import { useIssueReporter } from "@/hooks/use-issue-reporter";
 import { IssueReportModal } from "./issue-report-modal";
 
@@ -21,13 +20,12 @@ export function LineIssueTrigger({
   buttonLabel = "แจ้งปัญหา / ขอความช่วยเหลือผ่าน LINE ilifecharge",
   onReported,
 }: LineIssueTriggerProps) {
-  const { profile } = useLiffProfile();
   const reporter = useIssueReporter({
     defaultChargerId: chargerId,
     defaultConnectorId: connectorId,
     defaultSessionId: sessionId,
-    lineUserId: profile.userId,
-    lineDisplayName: profile.displayName,
+    lineUserId: "U-LINE-WEB",
+    lineDisplayName: "ผู้ใช้งานหน้าเว็บ",
     onSuccess: onReported,
   });
 
@@ -47,7 +45,7 @@ export function LineIssueTrigger({
         chargerId={chargerId}
         connectorId={connectorId}
         sessionId={sessionId}
-        lineDisplayName={profile.displayName}
+        lineDisplayName="ผู้ใช้งานหน้าเว็บ"
         category={reporter.category}
         description={reporter.description}
         isSubmitting={reporter.isSubmitting}

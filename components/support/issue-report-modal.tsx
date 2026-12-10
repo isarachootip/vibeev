@@ -88,7 +88,7 @@ export function IssueReportModal({
         ) : (
           <div className="flex flex-col gap-4">
             <div className="text-2xs text-slate-600 flex justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
-              <span>ผู้แจ้ง (LINE LIFF):</span>
+              <span>ช่องทางแจ้งปัญหา:</span>
               <span className="font-semibold text-emerald-700">
                 {lineDisplayName}
               </span>

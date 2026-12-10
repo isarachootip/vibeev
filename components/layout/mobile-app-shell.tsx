@@ -6,14 +6,11 @@ import {
   Home,
   MessageSquareWarning,
   ShieldAlert,
-  UserCheck,
 } from "lucide-react";
-import { useLiffProfile } from "@/hooks/use-liff-profile";
 import { AddLineOaButton } from "@/components/support/add-line-oa-button";
 
 export function MobileAppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { profile, cycleProfile } = useLiffProfile();
 
   const isChargeActive = pathname === "/" || pathname.startsWith("/charger");
   const isSupportActive = pathname.startsWith("/support");
@@ -39,7 +36,7 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
                   ilifecharge
                 </span>
                 <span className="hidden sm:inline-block ml-2.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd]">
-                  LINE LIFF + PWA
+                  LINE OA + PWA
                 </span>
               </div>
               <span className="text-[9px] font-bold tracking-[0.14em] text-[#b43b73] mt-0.5">
@@ -49,18 +46,6 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={cycleProfile}
-              title="คลิกเพื่อสลับบัญชี LINE ทดสอบ"
-              className="flex items-center gap-1.5 text-2xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-full px-3 py-1.5 transition-all cursor-pointer"
-            >
-              <UserCheck size={13} className="text-emerald-600" />
-              <span className="max-w-[120px] sm:max-w-none truncate">
-                {profile.displayName}
-              </span>
-            </button>
-
             <AddLineOaButton variant="header" />
 
             <Link

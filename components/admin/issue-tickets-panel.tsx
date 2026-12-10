@@ -1,10 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import {
   CheckCircle2,
   Clock,
   MessageSquareWarning,
-  Power,
+  Send,
   ShieldAlert,
 } from "lucide-react";
 import type { IssueTicket } from "@/lib/validations/ticket.schema";
@@ -13,7 +14,7 @@ import { ISSUE_CATEGORY_LABELS } from "@/lib/domain/issue-lifecycle";
 interface IssueTicketsPanelProps {
   tickets: IssueTicket[];
   isActioning: string | null;
-  onResolveTicket: (ticketId: string) => void;
+  onResolveTicket: (ticketId: string, customReply?: string) => void;
 }
 
 export function IssueTicketsPanel({
@@ -21,6 +22,7 @@ export function IssueTicketsPanel({
   isActioning,
   onResolveTicket,
 }: IssueTicketsPanelProps) {
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const sortedTickets = [...tickets].sort((a, b) => {
     if (a.status !== b.status) return a.status === "open" ? -1 : 1;
     return b.createdAt.localeCompare(a.createdAt);
@@ -120,19 +122,33 @@ export function IssueTicketsPanel({
                   </div>
 
                   {t.status === "open" ? (
-                    <button
-                      type="button"
-                      onClick={() => onResolveTicket(t.id)}
-                      disabled={isResolving}
-                      className="w-full py-2 px-3 rounded-lg ilife-gradient text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
-                    >
-                      <Power size={12} />
-                      <span>
-                        {isResolving
-                          ? "กำลังบันทึกและแจ้ง LINE..."
-                          : "แก้ไขเสร็จสิ้น & เปิดหัวชาร์จออนไลน์ (แจ้ง LINE ลูกค้า)"}
-                      </span>
-                    </button>
+                    <div className="flex flex-col gap-2">
+                      <input
+                        type="text"
+                        value={replyDrafts[t.id] ?? ""}
+                        onChange={(e) =>
+                          setReplyDrafts((prev) => ({
+                            ...prev,
+                            [t.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="พิมพ์ข้อความตอบกลับเข้าแชท LINE ลูกค้า..."
+                        className="w-full rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900 outline-none focus:border-[#06C755] placeholder:text-slate-400"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => onResolveTicket(t.id, replyDrafts[t.id])}
+                        disabled={isResolving}
+                        className="w-full py-2 px-3 rounded-lg bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
+                      >
+                        <Send size={12} />
+                        <span>
+                          {isResolving
+                            ? "กำลังส่งข้อความเข้า LINE..."
+                            : "ตอบกลับเข้า LINE ลูกค้า & ปิดเคส"}
+                        </span>
+                      </button>
+                    </div>
                   ) : (
                     <div className="text-3xs text-[#0284c7] bg-[#e8f6fd] border border-[#bae6fd] rounded-lg px-2.5 py-1.5">
                       ✓ แจ้งกลับทาง LINE แล้ว: {t.resolutionNote}

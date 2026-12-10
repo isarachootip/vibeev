@@ -107,16 +107,20 @@ export function useAdminDashboard() {
     }
   };
 
-  const resolveTicket = async (ticketId: string) => {
+  const resolveTicket = async (ticketId: string, customReply?: string) => {
     setIsActioning(`ticket-${ticketId}`);
     setError("");
     setSuccessMsg("");
 
+    const note =
+      customReply && customReply.trim().length > 0
+        ? customReply.trim()
+        : "ทีมวิศวกรตรวจสอบและเปิดใช้งานหัวชาร์จตามปกติเรียบร้อยแล้ว";
+
     try {
       const res = await resolveIssueTicketApi(ticketId, {
         bringConnectorOnline: true,
-        resolutionNote:
-          "ทีมวิศวกรตรวจสอบและเปิดใช้งานหัวชาร์จตามปกติเรียบร้อยแล้ว",
+        resolutionNote: note,
       });
       if (res.ok) {
         setSuccessMsg(
