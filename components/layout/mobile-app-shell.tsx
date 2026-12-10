@@ -91,7 +91,7 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
       <footer className="w-full py-6 text-center border-t border-slate-200/80 bg-white text-xs text-slate-500">
         <p>
           © {new Date().getFullYear()} ilifecharge • FAST. CLEAN. ALWAYS ON. •
-          Connected with LINE Official Account Service
+          Connected with LINE ilifecharge
         </p>
       </footer>
 

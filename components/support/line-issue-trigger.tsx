@@ -18,7 +18,7 @@ export function LineIssueTrigger({
   chargerId,
   connectorId,
   sessionId,
-  buttonLabel = "แจ้งปัญหา / ขอความช่วยเหลือผ่าน LINE OA",
+  buttonLabel = "แจ้งปัญหา / ขอความช่วยเหลือผ่าน LINE ilifecharge",
   onReported,
 }: LineIssueTriggerProps) {
   const { profile } = useLiffProfile();

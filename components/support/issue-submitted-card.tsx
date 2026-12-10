@@ -18,7 +18,7 @@ export function IssueSubmittedCard({
         <CheckCircle2 size={32} />
       </div>
       <h4 className="text-base font-bold text-slate-900">
-        ส่งเรื่องเข้า LINE OA สำเร็จ (#{ticket.id})
+        ส่งเรื่องเข้า LINE ilifecharge สำเร็จ (#{ticket.id})
       </h4>
       <p className="text-xs text-slate-500 mt-1 mb-4">
         ระบบส่งแจ้งเตือนไปยังทีมวิศวกรและห้องแชท LINE ของคุณแล้ว

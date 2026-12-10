@@ -68,7 +68,7 @@ export default function ReceiptPage({ params }: ReceiptPageProps) {
           chargerId={details.session.chargerId}
           connectorId={details.session.connectorId}
           sessionId={details.session.id}
-          buttonLabel="แจ้งปัญหายอดชำระเงิน / หัวชาร์จค้างผ่าน LINE OA"
+          buttonLabel="แจ้งปัญหายอดชำระเงิน / หัวชาร์จค้างผ่าน LINE ilifecharge"
         />
       )}
     </div>

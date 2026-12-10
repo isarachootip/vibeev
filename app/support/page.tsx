@@ -56,12 +56,12 @@ export default function SupportPage() {
     <div className="flex-1 max-w-md mx-auto w-full px-4 py-6">
       <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f6fd] border border-[#bae6fd] text-[#0284c7] text-xs font-semibold w-fit mb-4">
         <MessageSquareWarning size={13} className="text-[#249cd4]" />
-        <span>LINE Official Account Service Center</span>
+        <span>LINE ilifecharge Service Center</span>
       </div>
 
       <h1 className="text-2xl font-extrabold text-slate-900 mb-1">
         ศูนย์รับแจ้งปัญหาผ่าน{" "}
-        <span className="ilife-gradient-text">LINE OA</span>
+        <span className="ilife-gradient-text">LINE ilifecharge</span>
       </h1>
       <p className="text-xs text-slate-600 mb-6">
         แจ้งเหตุหัวชาร์จค้าง ไฟไม่เข้า หรือปัญหาการชำระเงิน
@@ -109,7 +109,7 @@ export default function SupportPage() {
         <LineIssueTrigger
           chargerId={selectedChargerId}
           connectorId={selectedConnectorId}
-          buttonLabel="เปิดแบบฟอร์มแจ้งปัญหาผ่าน LINE OA"
+          buttonLabel="เปิดแบบฟอร์มแจ้งปัญหาผ่าน LINE ilifecharge"
           onReported={() => void reloadData()}
         />
       </div>

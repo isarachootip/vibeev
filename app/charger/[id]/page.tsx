@@ -138,7 +138,7 @@ export default function ChargerPage({ params }: ChargerPageProps) {
           <LineIssueTrigger
             chargerId={id}
             connectorId={selectedConnectorId || undefined}
-            buttonLabel="พบปัญหาที่ตู้ชาร์จ? แจ้งด่วนผ่าน LINE OA"
+            buttonLabel="พบปัญหาที่ตู้ชาร์จ? แจ้งด่วนผ่าน LINE ilifecharge"
             onReported={() => void reloadStation()}
           />
         </>

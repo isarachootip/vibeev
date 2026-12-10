@@ -65,7 +65,7 @@ export function IssueReportModal({
             </span>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                แจ้งปัญหาผ่าน LINE Official Account
+                แจ้งปัญหาผ่าน LINE ilifecharge
               </h3>
               <p className="text-3xs text-slate-500">
                 ตู้ {chargerId}
@@ -140,7 +140,7 @@ export function IssueReportModal({
             )}
             <div>
               <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                2. รายละเอียดเพิ่มเติม (ส่งเข้า LINE OA)
+                2. รายละเอียดเพิ่มเติม (ส่งเข้า LINE ilifecharge)
               </label>
               <textarea
                 rows={2}
@@ -166,8 +166,8 @@ export function IssueReportModal({
                 {isSubmitting
                   ? "กำลังส่งแจ้งเตือนเข้า LINE..."
                   : isCritical
-                  ? "ส่งแจ้งเหตุฉุกเฉินผ่าน LINE & ตัดไฟทันที"
-                  : "ส่งเรื่องแจ้งปัญหาผ่าน LINE OA"}
+                  ? "ส่งแจ้งเหตุฉุกเฉินผ่าน LINE ilifecharge & ตัดไฟทันที"
+                  : "ส่งเรื่องแจ้งปัญหาผ่าน LINE ilifecharge"}
               </span>
             </button>
           </div>

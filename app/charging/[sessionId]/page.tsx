@@ -100,7 +100,7 @@ export default function ChargingPage({ params }: ChargingPageProps) {
             chargerId={session.chargerId}
             connectorId={session.connectorId}
             sessionId={session.id}
-            buttonLabel="แจ้งเหตุฉุกเฉิน / ถอดสายไม่ออกผ่าน LINE OA"
+            buttonLabel="แจ้งเหตุฉุกเฉิน / ถอดสายไม่ออกผ่าน LINE ilifecharge"
           />
         </>
       )}

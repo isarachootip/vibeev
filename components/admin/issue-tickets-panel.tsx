@@ -34,7 +34,7 @@ export function IssueTicketsPanel({
         <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
           <MessageSquareWarning size={18} className="text-emerald-600" />
           <span>
-            รายการแจ้งปัญหาผ่าน LINE Official Account (LINE Service Tickets)
+            รายการแจ้งปัญหาผ่าน LINE ilifecharge (LINE Service Tickets)
           </span>
         </h2>
         <span
@@ -53,7 +53,7 @@ export function IssueTicketsPanel({
       <div className="glass-panel rounded-2xl p-4">
         {sortedTickets.length === 0 ? (
           <div className="py-6 text-center text-xs text-slate-500">
-            ยังไม่มีการแจ้งปัญหาจากผู้ใช้งานผ่าน LINE OA
+            ยังไม่มีการแจ้งปัญหาจากผู้ใช้งานผ่าน LINE ilifecharge
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
