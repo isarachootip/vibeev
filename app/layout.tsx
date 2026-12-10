@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VOLTCHARGE - แอปชาร์จรถยนต์ไฟฟ้าอัจฉริยะ & บริการแจ้งปัญหาผ่าน LINE",
+  title: "ilifecharge - FAST. CLEAN. ALWAYS ON. | แอปชาร์จรถยนต์ไฟฟ้าอัจฉริยะ",
   description:
-    "บริการชาร์จรถยนต์ไฟฟ้าอัจฉริยะผ่าน LINE LIFF & PWA ชำระเงิน PromptPay และแจ้งปัญหาผ่าน LINE Official Account",
+    "ilifecharge แพลตฟอร์มชาร์จรถยนต์ไฟฟ้าอัจฉริยะผ่าน LINE LIFF & PWA ชำระเงิน PromptPay และแจ้งปัญหาผ่าน LINE Official Account",
 };
 
 export const viewport: Viewport = {

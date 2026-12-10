@@ -43,7 +43,7 @@ export class LineMessagingService {
   }
 
   async sendTicketResolvedReply(ticket: IssueTicket): Promise<LineDispatchResult> {
-    const replyText = `✅ [VOLTCHARGE LINE OA] เคส #${ticket.id} (ตู้ ${
+    const replyText = `✅ [ilifecharge LINE OA] เคส #${ticket.id} (ตู้ ${
       ticket.chargerId
     }) ได้รับการแก้ไขเรียบร้อยแล้ว: "${
       ticket.resolutionNote ?? "พร้อมให้บริการตามปกติ"

@@ -39,7 +39,7 @@ export function ReceiptTicketCard({ details }: ReceiptTicketCardProps) {
 
       <div className="mb-5">
         <h3 className="font-bold text-sm text-slate-900">
-          {stationName || "สถานีชาร์จ VOLTCHARGE"}
+          {stationName || "สถานีชาร์จ ilifecharge"}
         </h3>
         <span className="text-2xs text-slate-500 flex items-center gap-1 mt-0.5">
           <MapPin size={10} className="shrink-0 text-[#249cd4]" />

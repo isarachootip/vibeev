@@ -7,7 +7,6 @@ import {
   MessageSquareWarning,
   ShieldAlert,
   UserCheck,
-  Zap,
 } from "lucide-react";
 import { useLiffProfile } from "@/hooks/use-liff-profile";
 
@@ -25,16 +24,25 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="flex items-center gap-2.5 font-extrabold text-lg sm:text-xl tracking-tight shrink-0"
+            className="flex items-center gap-2.5 shrink-0 group"
           >
-            <span className="ilife-gradient text-white p-1.5 rounded-xl shadow-sm flex items-center justify-center">
-              <Zap size={18} />
-            </span>
-            <div className="flex items-center">
-              <span className="text-[#d61f8b]">VOLT</span>
-              <span className="text-[#249cd4]">CHARGE</span>
-              <span className="hidden sm:inline-block ml-2.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd]">
-                LINE LIFF + PWA
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ilifecharge-icon.png"
+              alt="ilifecharge logo"
+              className="h-9 w-9 rounded-full shadow-xs shrink-0"
+            />
+            <div className="flex flex-col leading-none">
+              <div className="flex items-center">
+                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#175a8c]">
+                  ilifecharge
+                </span>
+                <span className="hidden sm:inline-block ml-2.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd]">
+                  LINE LIFF + PWA
+                </span>
+              </div>
+              <span className="text-[9px] font-bold tracking-[0.14em] text-[#b43b73] mt-0.5">
+                FAST. CLEAN. ALWAYS ON.
               </span>
             </div>
           </Link>
@@ -82,8 +90,8 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
 
       <footer className="w-full py-6 text-center border-t border-slate-200/80 bg-white text-xs text-slate-500">
         <p>
-          © {new Date().getFullYear()} VOLTCHARGE Network • Connected with LINE
-          Official Account Service
+          © {new Date().getFullYear()} ilifecharge • FAST. CLEAN. ALWAYS ON. •
+          Connected with LINE Official Account Service
         </p>
       </footer>
 

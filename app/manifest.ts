@@ -2,20 +2,20 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "VOLTCHARGE - EV Smart Charging & LINE Service",
-    short_name: "VOLTCHARGE",
+    name: "ilifecharge - FAST. CLEAN. ALWAYS ON.",
+    short_name: "ilifecharge",
     description:
-      "แอปพลิเคชันชาร์จรถยนต์ไฟฟ้าอัจฉริยะ รองรับ LINE LIFF, ชำระเงิน PromptPay และระบบแจ้งปัญหาผ่าน LINE Official Account",
+      "ilifecharge แอปพลิเคชันชาร์จรถยนต์ไฟฟ้าอัจฉริยะ รองรับ LINE LIFF, ชำระเงิน PromptPay และระบบแจ้งปัญหาผ่าน LINE Official Account",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#249cd4",
+    theme_color: "#2b8fd9",
     orientation: "portrait",
     icons: [
       {
-        src: "/favicon.ico",
-        sizes: "any",
-        type: "image/x-icon",
+        src: "/ilifecharge-icon.png",
+        sizes: "512x512",
+        type: "image/png",
       },
     ],
   };
