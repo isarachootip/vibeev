@@ -13,8 +13,8 @@ export function ReceiptTicketCard({ details }: ReceiptTicketCardProps) {
 
   return (
     <div className="w-full glass-panel rounded-2xl p-6 mb-6 relative">
-      <div className="absolute -left-3 top-1/3 w-6 h-6 rounded-full bg-slate-50 border-r border-slate-200" />
-      <div className="absolute -right-3 top-1/3 w-6 h-6 rounded-full bg-slate-50 border-l border-slate-200" />
+      <div className="absolute -left-3 top-1/3 w-6 h-6 rounded-full bg-white border-r border-slate-200" />
+      <div className="absolute -right-3 top-1/3 w-6 h-6 rounded-full bg-white border-l border-slate-200" />
 
       <div className="flex justify-between items-start pb-4 border-b border-dashed border-slate-200 mb-5">
         <div>

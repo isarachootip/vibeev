@@ -20,7 +20,7 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
   const isAdminActive = pathname.startsWith("/admin");
 
   return (
-    <div className="min-h-full flex flex-col bg-slate-50/40 pb-16 md:pb-0">
+    <div className="min-h-full flex flex-col bg-white pb-16 md:pb-0">
       <header className="w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <Link
