@@ -9,6 +9,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { useLiffProfile } from "@/hooks/use-liff-profile";
+import { AddLineOaButton } from "@/components/support/add-line-oa-button";
 
 export function MobileAppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -59,6 +60,8 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
                 {profile.displayName}
               </span>
             </button>
+
+            <AddLineOaButton variant="header" />
 
             <Link
               href="/support"

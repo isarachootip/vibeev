@@ -3,6 +3,7 @@ import { physicsSuite } from "./charging-physics.test";
 import { lifecycleSuite } from "./session-lifecycle.test";
 import { serviceSuite } from "./charger-service.test";
 import { issueLifecycleSuite } from "./issue-lifecycle.test";
+import { lineOaConfigSuite } from "./line-oa-config.test";
 
 async function main(): Promise<void> {
   const suites = [
@@ -11,6 +12,7 @@ async function main(): Promise<void> {
     lifecycleSuite,
     serviceSuite,
     issueLifecycleSuite,
+    lineOaConfigSuite,
   ];
   let totalPassed = 0;
   let totalFailed = 0;

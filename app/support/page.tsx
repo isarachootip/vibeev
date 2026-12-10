@@ -13,6 +13,7 @@ import type { IssueTicket } from "@/lib/validations/ticket.schema";
 import { fetchTicketsApi } from "@/lib/client/ticket-api";
 import { ISSUE_CATEGORY_LABELS } from "@/lib/domain/issue-lifecycle";
 import { LineIssueTrigger } from "@/components/support/line-issue-trigger";
+import { AddLineOaButton } from "@/components/support/add-line-oa-button";
 
 export default function SupportPage() {
   const [stations, setStations] = useState<ChargingStation[]>([]);
@@ -63,10 +64,12 @@ export default function SupportPage() {
         ศูนย์รับแจ้งปัญหาผ่าน{" "}
         <span className="ilife-gradient-text">LINE ilifecharge</span>
       </h1>
-      <p className="text-xs text-slate-600 mb-6">
+      <p className="text-xs text-slate-600 mb-5">
         แจ้งเหตุหัวชาร์จค้าง ไฟไม่เข้า หรือปัญหาการชำระเงิน
         พร้อมระบบตัดไฟฉุกเฉินอัตโนมัติ
       </p>
+
+      <AddLineOaButton variant="card" />
 
       <div className="glass-panel rounded-2xl p-5 mb-6">
         <label className="text-xs font-bold text-slate-700 block mb-2">
