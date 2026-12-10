@@ -2,27 +2,38 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, MessageSquareWarning, ShieldAlert, UserCheck } from "lucide-react";
+import {
+  Home,
+  MessageSquareWarning,
+  ShieldAlert,
+  UserCheck,
+  Zap,
+} from "lucide-react";
 import { useLiffProfile } from "@/hooks/use-liff-profile";
 
 export function MobileAppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { profile, cycleProfile } = useLiffProfile();
 
+  const isChargeActive = pathname === "/" || pathname.startsWith("/charger");
+  const isSupportActive = pathname.startsWith("/support");
+  const isAdminActive = pathname.startsWith("/admin");
+
   return (
-    <div className="min-h-full flex flex-col pb-16 md:pb-0">
-      <header className="w-full border-b border-zinc-800/60 bg-zinc-950/70 backdrop-blur-md sticky top-0 z-40">
+    <div className="min-h-full flex flex-col bg-slate-50/40 pb-16 md:pb-0">
+      <header className="w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="flex items-center gap-2 font-bold text-lg sm:text-xl tracking-wider text-cyan-400 shrink-0"
+            className="flex items-center gap-2.5 font-extrabold text-lg sm:text-xl tracking-tight shrink-0"
           >
-            <span className="bg-cyan-500/10 p-1.5 rounded-lg border border-cyan-500/30">
-              ⚡
+            <span className="ilife-gradient text-white p-1.5 rounded-xl shadow-sm flex items-center justify-center">
+              <Zap size={18} />
             </span>
-            <div>
-              VOLT<span className="text-slate-100 font-light">CHARGE</span>
-              <span className="hidden sm:inline-block ml-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+            <div className="flex items-center">
+              <span className="text-[#d61f8b]">VOLT</span>
+              <span className="text-[#249cd4]">CHARGE</span>
+              <span className="hidden sm:inline-block ml-2.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd]">
                 LINE LIFF + PWA
               </span>
             </div>
@@ -33,9 +44,9 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={cycleProfile}
               title="คลิกเพื่อสลับบัญชี LINE ทดสอบ"
-              className="flex items-center gap-1.5 text-2xs font-medium text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-full px-2.5 py-1 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 text-2xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-full px-3 py-1.5 transition-all cursor-pointer"
             >
-              <UserCheck size={12} />
+              <UserCheck size={13} className="text-emerald-600" />
               <span className="max-w-[120px] sm:max-w-none truncate">
                 {profile.displayName}
               </span>
@@ -43,15 +54,23 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
 
             <Link
               href="/support"
-              className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors border border-emerald-500/30 rounded-full px-3 py-1 bg-emerald-950/30"
+              className={`hidden md:flex items-center gap-1.5 text-xs font-semibold transition-all rounded-lg px-3.5 py-1.5 border ${
+                isSupportActive
+                  ? "bg-[#e8f6fd] text-[#0284c7] border-[#bae6fd]"
+                  : "text-slate-600 hover:text-[#249cd4] border-slate-200 bg-white hover:bg-slate-50"
+              }`}
             >
-              <MessageSquareWarning size={13} />
+              <MessageSquareWarning size={14} />
               <span>แจ้งปัญหา LINE</span>
             </Link>
 
             <Link
               href="/admin"
-              className="hidden md:inline-block text-xs font-semibold text-zinc-400 hover:text-cyan-400 transition-colors border border-zinc-800 rounded-full px-3 py-1 bg-zinc-900/50"
+              className={`hidden md:inline-flex items-center text-xs font-semibold transition-all rounded-lg px-3.5 py-1.5 ${
+                isAdminActive
+                  ? "ilife-gradient text-white shadow-sm"
+                  : "border border-[#249cd4] text-[#249cd4] bg-white hover:bg-[#e8f6fd]"
+              }`}
             >
               Dashboard ผู้บริหาร
             </Link>
@@ -61,21 +80,21 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 flex flex-col justify-start">{children}</main>
 
-      <footer className="w-full py-6 text-center border-t border-zinc-900 bg-zinc-950/20 text-xs text-zinc-500">
+      <footer className="w-full py-6 text-center border-t border-slate-200/80 bg-white text-xs text-slate-500">
         <p>
           © {new Date().getFullYear()} VOLTCHARGE Network • Connected with LINE
           Official Account Service
         </p>
       </footer>
 
-      {/* Mobile Bottom App Navigation Bar (PWA / LINE LIFF Super-App experience) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-[#07080e]/95 backdrop-blur-lg border-t border-zinc-800/80 grid grid-cols-3">
+      {/* Mobile Bottom App Navigation Bar */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-white/95 backdrop-blur-lg border-t border-slate-200 grid grid-cols-3 shadow-[0_-4px_16px_rgba(15,23,42,0.05)]">
         <Link
           href="/"
           className={`flex flex-col items-center justify-center gap-1 text-2xs font-semibold transition-colors ${
-            pathname === "/" || pathname.startsWith("/charger")
-              ? "text-cyan-400"
-              : "text-zinc-500 hover:text-zinc-300"
+            isChargeActive
+              ? "text-[#249cd4]"
+              : "text-slate-500 hover:text-slate-800"
           }`}
         >
           <Home size={18} />
@@ -85,9 +104,9 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/support"
           className={`flex flex-col items-center justify-center gap-1 text-2xs font-semibold transition-colors ${
-            pathname.startsWith("/support")
-              ? "text-emerald-400"
-              : "text-zinc-500 hover:text-zinc-300"
+            isSupportActive
+              ? "text-[#d61f8b]"
+              : "text-slate-500 hover:text-slate-800"
           }`}
         >
           <MessageSquareWarning size={18} />
@@ -97,9 +116,9 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/admin"
           className={`flex flex-col items-center justify-center gap-1 text-2xs font-semibold transition-colors ${
-            pathname.startsWith("/admin")
-              ? "text-cyan-400"
-              : "text-zinc-500 hover:text-zinc-300"
+            isAdminActive
+              ? "text-[#249cd4]"
+              : "text-slate-500 hover:text-slate-800"
           }`}
         >
           <ShieldAlert size={18} />

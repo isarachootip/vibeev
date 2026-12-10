@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#07080e",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="th"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#07080e] text-slate-100 selection:bg-cyan-500 selection:text-black">
+      <body className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-[#249cd4]/20 selection:text-[#0f172a]">
         <MobileAppShell>{children}</MobileAppShell>
       </body>
     </html>

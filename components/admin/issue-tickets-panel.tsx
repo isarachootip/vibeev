@@ -30,18 +30,18 @@ export function IssueTicketsPanel({
 
   return (
     <div className="w-full flex flex-col gap-4 mb-8">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-          <MessageSquareWarning size={18} className="text-emerald-400" />
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <MessageSquareWarning size={18} className="text-emerald-600" />
           <span>
             รายการแจ้งปัญหาผ่าน LINE Official Account (LINE Service Tickets)
           </span>
         </h2>
         <span
-          className={`text-2xs font-bold px-2.5 py-1 rounded-full border ${
+          className={`text-2xs font-bold px-3 py-1 rounded-full border ${
             openCount > 0
-              ? "bg-rose-500/15 text-rose-400 border-rose-500/30 animate-pulse"
-              : "bg-emerald-500/10 text-emerald-400 border-emerald-500/25"
+              ? "bg-rose-50 text-rose-600 border-rose-200 animate-pulse"
+              : "bg-emerald-50 text-emerald-700 border-emerald-200"
           }`}
         >
           {openCount > 0
@@ -50,9 +50,9 @@ export function IssueTicketsPanel({
         </span>
       </div>
 
-      <div className="glass-panel rounded-2xl border border-zinc-800 p-4">
+      <div className="glass-panel rounded-2xl p-4">
         {sortedTickets.length === 0 ? (
-          <div className="py-6 text-center text-xs text-zinc-500">
+          <div className="py-6 text-center text-xs text-slate-500">
             ยังไม่มีการแจ้งปัญหาจากผู้ใช้งานผ่าน LINE OA
           </div>
         ) : (
@@ -65,23 +65,23 @@ export function IssueTicketsPanel({
                   className={`p-4 rounded-xl border flex flex-col justify-between gap-3 ${
                     t.status === "open"
                       ? t.severity === "critical"
-                        ? "bg-rose-950/15 border-rose-500/40"
-                        : "bg-zinc-950 border-amber-500/30"
-                      : "bg-zinc-950/60 border-zinc-900 opacity-75"
+                        ? "bg-rose-50/60 border-rose-200"
+                        : "bg-amber-50/40 border-amber-200"
+                      : "bg-slate-50 border-slate-200 opacity-85"
                   }`}
                 >
                   <div>
                     <div className="flex justify-between items-start gap-2 mb-2">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-mono text-xs font-bold text-emerald-400">
+                        <span className="font-mono text-xs font-bold text-[#d61f8b]">
                           {t.id}
                         </span>
-                        <span className="text-2xs font-mono bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800 text-zinc-300">
+                        <span className="text-2xs font-mono bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-700">
                           {t.chargerId}
                           {t.connectorId ? ` • ${t.connectorId}` : ""}
                         </span>
                         {t.severity === "critical" && (
-                          <span className="text-3xs font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1">
+                          <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 flex items-center gap-1">
                             <ShieldAlert size={10} />
                             <span>วิกฤต (ตัดไฟ Offline)</span>
                           </span>
@@ -89,10 +89,10 @@ export function IssueTicketsPanel({
                       </div>
 
                       <span
-                        className={`text-3xs font-bold px-2 py-0.5 rounded shrink-0 flex items-center gap-1 ${
+                        className={`text-3xs font-bold px-2 py-0.5 rounded-full shrink-0 flex items-center gap-1 ${
                           t.status === "resolved"
-                            ? "bg-cyan-500/15 text-cyan-400"
-                            : "bg-amber-500/15 text-amber-400"
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            : "bg-amber-50 text-amber-700 border border-amber-200"
                         }`}
                       >
                         {t.status === "resolved" ? (
@@ -104,15 +104,15 @@ export function IssueTicketsPanel({
                       </span>
                     </div>
 
-                    <div className="text-xs font-bold text-slate-200 mb-1">
+                    <div className="text-xs font-bold text-slate-900 mb-1">
                       {ISSUE_CATEGORY_LABELS[t.category]}
                     </div>
-                    <p className="text-xs text-zinc-400 mb-2">
+                    <p className="text-xs text-slate-600 mb-2">
                       &ldquo;{t.description}&rdquo;
                     </p>
-                    <div className="text-3xs text-zinc-500">
+                    <div className="text-3xs text-slate-500">
                       ผู้แจ้ง LINE:{" "}
-                      <span className="text-emerald-400 font-semibold">
+                      <span className="text-emerald-700 font-semibold">
                         {t.lineDisplayName}
                       </span>{" "}
                       • {new Date(t.createdAt).toLocaleString("th-TH")}
@@ -124,7 +124,7 @@ export function IssueTicketsPanel({
                       type="button"
                       onClick={() => onResolveTicket(t.id)}
                       disabled={isResolving}
-                      className="w-full py-2 px-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                      className="w-full py-2 px-3 rounded-lg ilife-gradient text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
                     >
                       <Power size={12} />
                       <span>
@@ -134,7 +134,7 @@ export function IssueTicketsPanel({
                       </span>
                     </button>
                   ) : (
-                    <div className="text-3xs text-cyan-400 bg-cyan-500/5 border border-cyan-500/15 rounded-lg px-2.5 py-1.5">
+                    <div className="text-3xs text-[#0284c7] bg-[#e8f6fd] border border-[#bae6fd] rounded-lg px-2.5 py-1.5">
                       ✓ แจ้งกลับทาง LINE แล้ว: {t.resolutionNote}
                     </div>
                   )}

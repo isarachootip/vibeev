@@ -25,8 +25,8 @@ export function StationControlList({
 }: StationControlListProps) {
   return (
     <div className="lg:col-span-2 flex flex-col gap-6">
-      <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-        <Zap size={18} className="text-cyan-400" />
+      <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <Zap size={18} className="text-[#249cd4]" />
         <span>สถานะและควบคุมสถานีชาร์จแบบ Real-Time</span>
       </h2>
 
@@ -35,7 +35,7 @@ export function StationControlList({
           {[1, 2].map((i) => (
             <div
               key={i}
-              className="h-32 w-full rounded-2xl bg-zinc-900/40 border border-zinc-800 shimmer"
+              className="h-32 w-full rounded-2xl border border-slate-200 shimmer"
             />
           ))}
         </div>
@@ -44,18 +44,18 @@ export function StationControlList({
           {stations.map((station) => (
             <div
               key={station.id}
-              className="glass-panel rounded-2xl p-5 border border-zinc-800/80"
+              className="glass-panel rounded-2xl p-5"
             >
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <h3 className="font-bold text-base text-slate-200">
+                  <h3 className="font-bold text-base text-slate-900">
                     {station.name}
                   </h3>
-                  <p className="text-2xs text-zinc-500 mt-0.5">
+                  <p className="text-2xs text-slate-500 mt-0.5">
                     {station.location}
                   </p>
                 </div>
-                <span className="font-mono text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-0.5 rounded-lg">
+                <span className="font-mono text-xs font-bold text-white bg-[#d61f8b] px-2.5 py-0.5 rounded-full">
                   {station.id}
                 </span>
               </div>
@@ -68,38 +68,38 @@ export function StationControlList({
                   return (
                     <div
                       key={c.id}
-                      className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 flex flex-col justify-between gap-3 relative overflow-hidden"
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3 relative overflow-hidden"
                     >
                       <div
                         className={`absolute top-0 left-0 right-0 h-1 ${
                           c.status === "available"
-                            ? "bg-cyan-500"
+                            ? "bg-emerald-500"
                             : c.status === "charging"
-                            ? "bg-blue-500"
+                            ? "ilife-gradient"
                             : c.status === "occupied"
                             ? "bg-amber-500"
-                            : "bg-zinc-700"
+                            : "bg-slate-300"
                         }`}
                       />
 
                       <div className="flex justify-between items-start pt-1">
                         <div>
-                          <span className="text-3xs uppercase tracking-wider font-bold text-zinc-500">
+                          <span className="text-3xs uppercase tracking-wider font-bold text-slate-500">
                             หัวชาร์จ {c.id}
                           </span>
-                          <div className="text-xs font-semibold text-slate-200">
+                          <div className="text-xs font-bold text-slate-900">
                             {c.type} ({c.power}kW)
                           </div>
                         </div>
                         <span
-                          className={`text-3xs font-bold px-1.5 py-0.5 rounded ${
+                          className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
                             c.status === "available"
-                              ? "bg-cyan-500/15 text-cyan-400"
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                               : c.status === "charging"
-                              ? "bg-blue-500/15 text-blue-400 animate-pulse"
+                              ? "bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd] animate-pulse"
                               : c.status === "occupied"
-                              ? "bg-amber-500/15 text-amber-400"
-                              : "bg-zinc-800 text-zinc-500"
+                              ? "bg-amber-50 text-amber-700 border border-amber-200"
+                              : "bg-slate-200 text-slate-500"
                           }`}
                         >
                           {c.status === "available"
@@ -120,7 +120,7 @@ export function StationControlList({
                               onControlConnector(station.id, c.id, "force_stop")
                             }
                             disabled={isActing}
-                            className="w-full py-1.5 rounded-lg bg-rose-600/15 border border-rose-600/30 text-rose-400 hover:bg-rose-600/30 text-3xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                            className="w-full py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-100 text-3xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                           >
                             <Power size={10} />
                             <span>
@@ -138,7 +138,7 @@ export function StationControlList({
                               onControlConnector(station.id, c.id, "reset")
                             }
                             disabled={isActing}
-                            className="w-full py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500/30 text-3xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                            className="w-full py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-100 text-3xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                           >
                             <RefreshCw size={10} />
                             <span>
@@ -150,7 +150,7 @@ export function StationControlList({
                         )}
 
                         {c.status === "available" && (
-                          <span className="text-3xs text-zinc-600 block text-center py-1">
+                          <span className="text-3xs text-slate-500 block text-center py-1">
                             เชื่อมต่อออนไลน์ปกติ
                           </span>
                         )}
@@ -162,7 +162,7 @@ export function StationControlList({
                               onControlConnector(station.id, c.id, "set_online")
                             }
                             disabled={isActing}
-                            className="w-full py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 text-3xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                            className="w-full py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-3xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                           >
                             <Power size={10} />
                             <span>

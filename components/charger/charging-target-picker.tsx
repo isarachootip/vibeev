@@ -18,7 +18,12 @@ const TARGET_TABS: readonly { type: TargetType; label: string }[] = [
 
 const TARGET_INPUT_CONFIG: Record<
   Exclude<TargetType, "full">,
-  { title: string; unit: string; presets: readonly string[]; formatPreset: (p: string) => string }
+  {
+    title: string;
+    unit: string;
+    presets: readonly string[];
+    formatPreset: (p: string) => string;
+  }
 > = {
   amount: {
     title: "ระบุจำนวนเงิน",
@@ -48,20 +53,20 @@ export function ChargingTargetPicker({
 }: ChargingTargetPickerProps) {
   return (
     <div className="w-full mb-6">
-      <span className="text-xs uppercase tracking-wider font-semibold text-zinc-400 block mb-3 px-1">
+      <span className="text-xs uppercase tracking-wider font-bold text-slate-700 block mb-3 px-1">
         2. ระบุปริมาณการชาร์จ
       </span>
 
-      <div className="grid grid-cols-4 gap-2 mb-4 bg-zinc-950 p-1 rounded-xl border border-zinc-900">
+      <div className="grid grid-cols-4 gap-1.5 mb-4 bg-slate-100 p-1 rounded-xl border border-slate-200">
         {TARGET_TABS.map(({ type, label }) => (
           <button
             key={type}
             type="button"
             onClick={() => onSelectTargetType(type)}
-            className={`py-2 px-1 rounded-lg text-2xs font-semibold capitalize transition-all cursor-pointer ${
+            className={`py-2 px-1 rounded-lg text-2xs font-bold capitalize transition-all cursor-pointer ${
               targetType === type
-                ? "bg-zinc-800 text-cyan-400"
-                : "text-zinc-400 hover:text-slate-100"
+                ? "bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd] shadow-xs"
+                : "text-slate-500 hover:text-slate-900"
             }`}
           >
             {label}
@@ -69,23 +74,23 @@ export function ChargingTargetPicker({
         ))}
       </div>
 
-      <div className="glass-panel p-4 rounded-xl border border-zinc-800/80">
+      <div className="glass-panel p-4 rounded-xl">
         {targetType === "full" ? (
           <div className="text-center py-2">
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-slate-600">
               ชาร์จไฟจนเต็มความจุของแบตเตอรี่รถยนต์ไฟฟ้า (100% SOC)
             </p>
-            <p className="text-sm font-bold text-cyan-400 mt-1">
+            <p className="text-sm font-bold ilife-gradient-text mt-1">
               ระบบจะคิดเงินจริงตามปริมาณไฟฟ้าที่จ่ายจริง
             </p>
           </div>
         ) : (
           <div>
             <div className="flex justify-between items-center mb-3">
-              <span className="text-xs text-zinc-400">
+              <span className="text-xs text-slate-600 font-medium">
                 {TARGET_INPUT_CONFIG[targetType].title}
               </span>
-              <span className="text-xs font-bold text-cyan-400">
+              <span className="text-xs font-bold text-[#249cd4]">
                 {TARGET_INPUT_CONFIG[targetType].unit}
               </span>
             </div>
@@ -94,7 +99,7 @@ export function ChargingTargetPicker({
               min={1}
               value={targetValue}
               onChange={(e) => onTargetValueChange(e.target.value)}
-              className="w-full py-2 px-3 rounded-lg bg-zinc-950 border border-zinc-800 text-center font-mono text-lg font-bold text-slate-100 outline-none focus:border-cyan-500"
+              className="w-full py-2 px-3 rounded-lg bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#249cd4] text-center font-mono text-lg font-bold text-slate-900 outline-none"
             />
             <div className="grid grid-cols-4 gap-2 mt-3">
               {TARGET_INPUT_CONFIG[targetType].presets.map((p) => (
@@ -102,7 +107,7 @@ export function ChargingTargetPicker({
                   key={p}
                   type="button"
                   onClick={() => onTargetValueChange(p)}
-                  className="py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 text-xs font-mono font-semibold cursor-pointer"
+                  className="py-1.5 rounded-lg border border-[#249cd4]/40 bg-white hover:bg-[#e8f6fd] text-[#0284c7] text-xs font-mono font-semibold cursor-pointer transition-colors"
                 >
                   {TARGET_INPUT_CONFIG[targetType].formatPreset(p)}
                 </button>

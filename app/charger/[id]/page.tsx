@@ -39,8 +39,8 @@ export default function ChargerPage({ params }: ChargerPageProps) {
   if (isLoading) {
     return (
       <div className="flex-1 flex flex-col justify-center items-center p-8 max-w-md mx-auto w-full">
-        <div className="h-10 w-10 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin mb-4" />
-        <p className="text-sm text-zinc-400">กำลังโหลดรายละเอียดตู้ชาร์จ...</p>
+        <div className="h-10 w-10 border-4 border-[#249cd4]/20 border-t-[#249cd4] rounded-full animate-spin mb-4" />
+        <p className="text-sm text-slate-500">กำลังโหลดรายละเอียดตู้ชาร์จ...</p>
       </div>
     );
   }
@@ -48,15 +48,15 @@ export default function ChargerPage({ params }: ChargerPageProps) {
   if (error && !station) {
     return (
       <div className="flex-1 flex flex-col justify-center items-center p-8 max-w-md mx-auto w-full text-center">
-        <div className="p-4 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 mb-4">
+        <div className="p-4 rounded-full bg-rose-50 border border-rose-200 text-rose-500 mb-4">
           <Info size={24} />
         </div>
-        <h3 className="font-bold mb-2">ไม่พบเครื่องชาร์จ</h3>
-        <p className="text-sm text-zinc-400 mb-6">{error}</p>
+        <h3 className="font-bold text-slate-900 mb-2">ไม่พบเครื่องชาร์จ</h3>
+        <p className="text-sm text-slate-500 mb-6">{error}</p>
         <button
           type="button"
           onClick={goHome}
-          className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-white border border-[#249cd4] text-[#249cd4] hover:bg-[#e8f6fd] text-xs font-semibold cursor-pointer"
         >
           กลับหน้าหลัก
         </button>
@@ -70,11 +70,11 @@ export default function ChargerPage({ params }: ChargerPageProps) {
         <button
           type="button"
           onClick={goHome}
-          className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-slate-100 transition-all cursor-pointer"
+          className="p-2 rounded-lg bg-white border border-slate-200 hover:border-[#249cd4] text-slate-600 hover:text-[#249cd4] transition-all cursor-pointer shadow-xs"
         >
           <ArrowLeft size={16} />
         </button>
-        <span className="font-mono text-xs font-bold text-zinc-500">
+        <span className="font-mono text-xs font-bold text-white bg-[#d61f8b] px-3 py-1 rounded-full">
           ID: {id}
         </span>
         <div className="w-8" />
@@ -83,12 +83,12 @@ export default function ChargerPage({ params }: ChargerPageProps) {
       {station && (
         <>
           <div className="w-full mb-6">
-            <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-              <Zap size={20} className="text-cyan-400 shrink-0" />
+            <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <Zap size={20} className="text-[#249cd4] shrink-0" />
               <span>{station.name}</span>
             </h1>
-            <p className="text-xs text-zinc-400 mt-1 flex items-start gap-1">
-              <MapPin size={12} className="shrink-0 mt-0.5" />
+            <p className="text-xs text-slate-500 mt-1 flex items-start gap-1">
+              <MapPin size={12} className="shrink-0 mt-0.5 text-[#249cd4]" />
               <span>{station.location}</span>
             </p>
           </div>
@@ -107,7 +107,7 @@ export default function ChargerPage({ params }: ChargerPageProps) {
           />
 
           <div className="w-full mb-6">
-            <span className="text-xs uppercase tracking-wider font-semibold text-zinc-400 block mb-3 px-1">
+            <span className="text-xs uppercase tracking-wider font-bold text-slate-700 block mb-3 px-1">
               3. ข้อมูลรถยนต์ไฟฟ้า
             </span>
             <input
@@ -115,12 +115,12 @@ export default function ChargerPage({ params }: ChargerPageProps) {
               placeholder="กรอกทะเบียนรถยนต์ (เช่น 3กข-9999 กทม.)"
               value={carPlate}
               onChange={(e) => setCarPlate(e.target.value)}
-              className="w-full py-3 px-4 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-cyan-500 outline-none text-slate-100 transition-all placeholder:text-zinc-600 text-sm"
+              className="w-full py-3 px-4 rounded-xl bg-white border border-slate-200 focus:border-[#249cd4] focus:ring-2 focus:ring-[#249cd4]/20 outline-none text-slate-900 transition-all placeholder:text-slate-400 text-sm shadow-xs"
             />
           </div>
 
           {error && (
-            <div className="w-full p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs mb-4">
+            <div className="w-full p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-xs mb-4">
               {error}
             </div>
           )}
@@ -129,7 +129,7 @@ export default function ChargerPage({ params }: ChargerPageProps) {
             type="button"
             onClick={startPaymentProcess}
             disabled={isSubmitting || !selectedConnectorId}
-            className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold text-black flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-cyan-500/10 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-4 rounded-xl ilife-gradient font-bold text-white flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-[#249cd4]/20 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <CreditCard size={18} />
             <span>ชำระเงินและเริ่มชาร์จ</span>

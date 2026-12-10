@@ -36,9 +36,9 @@ export function LineIssueTrigger({
       <button
         type="button"
         onClick={reporter.openModal}
-        className="w-full mt-3 py-3 px-4 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+        className="w-full mt-3 py-3 px-4 rounded-xl bg-white hover:bg-[#e8f6fd] border border-[#249cd4] text-[#0284c7] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
       >
-        <MessageSquareWarning size={15} />
+        <MessageSquareWarning size={15} className="text-[#249cd4]" />
         <span>{buttonLabel}</span>
       </button>
 

@@ -15,7 +15,7 @@ export function ConnectorSelector({
 }: ConnectorSelectorProps) {
   return (
     <div className="w-full mb-6">
-      <span className="text-xs uppercase tracking-wider font-semibold text-zinc-400 block mb-3 px-1">
+      <span className="text-xs uppercase tracking-wider font-bold text-slate-700 block mb-3 px-1">
         1. เลือกหัวชาร์จ (Connectors)
       </span>
       <div className="grid grid-cols-1 gap-3">
@@ -29,10 +29,10 @@ export function ConnectorSelector({
               onClick={() => isAvail && onSelectConnector(c.id)}
               className={`p-4 rounded-xl border transition-all relative ${
                 !isAvail
-                  ? "opacity-50 border-zinc-900 bg-zinc-950/40 cursor-not-allowed"
+                  ? "opacity-55 border-slate-200 bg-slate-100 cursor-not-allowed"
                   : isSelected
-                  ? "border-cyan-500 bg-cyan-500/5 cursor-pointer glow-active-cyan"
-                  : "border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 cursor-pointer"
+                  ? "border-[#249cd4] bg-[#e8f6fd]/70 cursor-pointer glow-active-cyan"
+                  : "border-slate-200 bg-white hover:border-[#249cd4]/60 cursor-pointer shadow-xs"
               }`}
             >
               <div className="flex justify-between items-center">
@@ -40,28 +40,28 @@ export function ConnectorSelector({
                   <span
                     className={`p-2 rounded-lg font-bold text-2xs ${
                       isSelected
-                        ? "bg-cyan-500/20 text-cyan-400"
-                        : "bg-zinc-800 text-zinc-400"
+                        ? "ilife-gradient text-white"
+                        : "bg-slate-100 text-slate-600"
                     }`}
                   >
                     {c.type}
                   </span>
                   <div>
-                    <div className="font-semibold text-sm text-slate-200">
+                    <div className="font-bold text-sm text-slate-900">
                       หัวชาร์จ {c.id} ({c.power} kW)
                     </div>
-                    <div className="text-2xs text-zinc-400">
+                    <div className="text-2xs text-slate-500">
                       ราคา {c.pricePerKwh.toFixed(2)} บาท/kWh
                     </div>
                   </div>
                 </div>
                 <span
-                  className={`text-2xs font-bold px-2 py-0.5 rounded ${
+                  className={`text-2xs font-bold px-2.5 py-0.5 rounded-full ${
                     c.status === "available"
-                      ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                       : c.status === "charging"
-                      ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                      : "bg-zinc-800 text-zinc-500"
+                      ? "bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd]"
+                      : "bg-slate-200 text-slate-500"
                   }`}
                 >
                   {c.status === "available"

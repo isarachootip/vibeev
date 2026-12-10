@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "แอปพลิเคชันชาร์จรถยนต์ไฟฟ้าอัจฉริยะ รองรับ LINE LIFF, ชำระเงิน PromptPay และระบบแจ้งปัญหาผ่าน LINE Official Account",
     start_url: "/",
     display: "standalone",
-    background_color: "#07080e",
-    theme_color: "#06b6d4",
+    background_color: "#ffffff",
+    theme_color: "#249cd4",
     orientation: "portrait",
     icons: [
       {

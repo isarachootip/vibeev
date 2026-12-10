@@ -54,21 +54,22 @@ export default function SupportPage() {
 
   return (
     <div className="flex-1 max-w-md mx-auto w-full px-4 py-6">
-      <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold w-fit mb-4">
-        <MessageSquareWarning size={13} />
+      <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f6fd] border border-[#bae6fd] text-[#0284c7] text-xs font-semibold w-fit mb-4">
+        <MessageSquareWarning size={13} className="text-[#249cd4]" />
         <span>LINE Official Account Service Center</span>
       </div>
 
-      <h1 className="text-2xl font-extrabold text-slate-100 mb-1">
-        ศูนย์รับแจ้งปัญหาผ่าน LINE OA
+      <h1 className="text-2xl font-extrabold text-slate-900 mb-1">
+        ศูนย์รับแจ้งปัญหาผ่าน{" "}
+        <span className="ilife-gradient-text">LINE OA</span>
       </h1>
-      <p className="text-xs text-zinc-400 mb-6">
+      <p className="text-xs text-slate-600 mb-6">
         แจ้งเหตุหัวชาร์จค้าง ไฟไม่เข้า หรือปัญหาการชำระเงิน
         พร้อมระบบตัดไฟฉุกเฉินอัตโนมัติ
       </p>
 
-      <div className="glass-panel rounded-2xl p-5 border border-zinc-800/80 mb-6">
-        <label className="text-xs font-semibold text-zinc-300 block mb-2">
+      <div className="glass-panel rounded-2xl p-5 mb-6">
+        <label className="text-xs font-bold text-slate-700 block mb-2">
           เลือกสถานีชาร์จที่ต้องการแจ้งปัญหา
         </label>
         <select
@@ -77,7 +78,7 @@ export default function SupportPage() {
             setSelectedChargerId(e.target.value);
             setSelectedConnectorId("C1");
           }}
-          className="w-full py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-slate-100 mb-3 outline-none focus:border-emerald-500"
+          className="w-full py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 mb-3 outline-none focus:bg-white focus:border-[#249cd4]"
         >
           {stations.map((s) => (
             <option key={s.id} value={s.id}>
@@ -93,10 +94,10 @@ export default function SupportPage() {
                 key={c.id}
                 type="button"
                 onClick={() => setSelectedConnectorId(c.id)}
-                className={`py-2 px-2 rounded-xl border text-2xs font-mono font-bold cursor-pointer ${
+                className={`py-2 px-2 rounded-xl border text-2xs font-mono font-bold cursor-pointer transition-all ${
                   selectedConnectorId === c.id
-                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-400"
-                    : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                    ? "border-[#249cd4] bg-[#e8f6fd] text-[#0284c7]"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
                 }`}
               >
                 {c.id} ({c.type})
@@ -114,13 +115,13 @@ export default function SupportPage() {
       </div>
 
       <div className="flex justify-between items-center mb-3">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600">
           รายการแจ้งปัญหาล่าสุดในระบบ ({tickets.length})
         </h2>
         <button
           type="button"
           onClick={() => void reloadData()}
-          className="text-2xs text-cyan-400 flex items-center gap-1 cursor-pointer"
+          className="text-2xs font-semibold text-[#249cd4] hover:text-[#d61f8b] flex items-center gap-1 cursor-pointer"
         >
           <RefreshCw size={11} />
           <span>รีเฟรช</span>
@@ -128,9 +129,9 @@ export default function SupportPage() {
       </div>
 
       {isLoading ? (
-        <div className="h-24 rounded-xl bg-zinc-900/40 border border-zinc-800 shimmer" />
+        <div className="h-24 rounded-xl border border-slate-200 shimmer" />
       ) : tickets.length === 0 ? (
-        <div className="p-6 rounded-2xl bg-zinc-950/60 border border-zinc-900 text-center text-xs text-zinc-500">
+        <div className="p-6 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">
           ยังไม่มีรายการแจ้งปัญหาในขณะนี้
         </div>
       ) : (
@@ -138,17 +139,17 @@ export default function SupportPage() {
           {[...tickets].reverse().map((t) => (
             <div
               key={t.id}
-              className="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800 text-xs"
+              className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs text-xs"
             >
               <div className="flex justify-between items-center mb-1.5">
-                <span className="font-mono font-bold text-emerald-400">
+                <span className="font-mono font-bold text-[#d61f8b]">
                   {t.id} • {t.chargerId} ({t.connectorId ?? "-"})
                 </span>
                 <span
-                  className={`text-3xs font-bold px-2 py-0.5 rounded flex items-center gap-1 ${
+                  className={`text-3xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
                     t.status === "resolved"
-                      ? "bg-cyan-500/15 text-cyan-400"
-                      : "bg-amber-500/15 text-amber-400"
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                      : "bg-amber-50 text-amber-700 border border-amber-200"
                   }`}
                 >
                   {t.status === "resolved" ? (
@@ -161,15 +162,15 @@ export default function SupportPage() {
                     : "กำลังดำเนินการ"}
                 </span>
               </div>
-              <div className="font-semibold text-slate-200 mb-1 flex items-center gap-1.5">
+              <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
                 {t.severity === "critical" && (
-                  <ShieldAlert size={13} className="text-rose-400 shrink-0" />
+                  <ShieldAlert size={13} className="text-rose-500 shrink-0" />
                 )}
                 <span>{ISSUE_CATEGORY_LABELS[t.category]}</span>
               </div>
-              <p className="text-2xs text-zinc-400">{t.description}</p>
+              <p className="text-2xs text-slate-600">{t.description}</p>
               {t.resolutionNote && (
-                <div className="mt-2 pt-2 border-t border-zinc-800 text-2xs text-cyan-400">
+                <div className="mt-2 pt-2 border-t border-slate-100 text-2xs text-[#0284c7] font-medium">
                   ตอบกลับจากทีมงาน: {t.resolutionNote}
                 </div>
               )}

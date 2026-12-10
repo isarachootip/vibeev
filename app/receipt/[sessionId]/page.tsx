@@ -17,8 +17,8 @@ export default function ReceiptPage({ params }: ReceiptPageProps) {
   if (isLoading) {
     return (
       <div className="flex-1 flex flex-col justify-center items-center p-8 max-w-md mx-auto w-full">
-        <div className="h-10 w-10 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin mb-4" />
-        <p className="text-sm text-zinc-400">กำลังดึงข้อมูลใบเสร็จรับเงิน...</p>
+        <div className="h-10 w-10 border-4 border-[#249cd4]/20 border-t-[#249cd4] rounded-full animate-spin mb-4" />
+        <p className="text-sm text-slate-500">กำลังดึงข้อมูลใบเสร็จรับเงิน...</p>
       </div>
     );
   }
@@ -26,11 +26,11 @@ export default function ReceiptPage({ params }: ReceiptPageProps) {
   if (error && !details) {
     return (
       <div className="flex-1 flex flex-col justify-center items-center p-8 max-w-md mx-auto w-full text-center">
-        <p className="text-rose-400 mb-4">{error}</p>
+        <p className="text-rose-600 mb-4">{error}</p>
         <button
           type="button"
           onClick={goHome}
-          className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-white border border-[#249cd4] text-[#249cd4] hover:bg-[#e8f6fd] text-xs font-semibold cursor-pointer"
         >
           กลับหน้าหลัก
         </button>
@@ -41,11 +41,13 @@ export default function ReceiptPage({ params }: ReceiptPageProps) {
   return (
     <div className="flex-1 flex flex-col justify-start items-center px-4 py-6 max-w-md mx-auto w-full">
       <div className="text-center mb-6 mt-4">
-        <div className="inline-flex items-center justify-center p-3 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 mb-4 animate-scale-in">
+        <div className="inline-flex items-center justify-center p-3 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-500 mb-4 animate-scale-in">
           <CheckCircle2 size={40} />
         </div>
-        <h1 className="text-2xl font-bold text-slate-100">การชาร์จเสร็จสิ้น</h1>
-        <p className="text-xs text-zinc-400 mt-1">
+        <h1 className="text-2xl font-extrabold text-slate-900">
+          การชาร์จเสร็จสิ้น
+        </h1>
+        <p className="text-xs text-slate-500 mt-1">
           ชำระเงินและหยุดส่งจ่ายกระแสไฟเรียบร้อยแล้ว
         </p>
       </div>
@@ -55,7 +57,7 @@ export default function ReceiptPage({ params }: ReceiptPageProps) {
       <button
         type="button"
         onClick={goHome}
-        className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold text-black flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-cyan-500/10 active:scale-[0.98]"
+        className="w-full py-4 rounded-xl ilife-gradient font-bold text-white flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-[#249cd4]/20 active:scale-[0.98]"
       >
         <span>เสร็จสิ้นและกลับหน้าหลัก</span>
         <ArrowRight size={16} />

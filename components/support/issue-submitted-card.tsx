@@ -14,19 +14,19 @@ export function IssueSubmittedCard({
 }: IssueSubmittedCardProps) {
   return (
     <div className="py-2 text-center">
-      <div className="inline-flex p-3 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mb-3">
+      <div className="inline-flex p-3 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-500 mb-3">
         <CheckCircle2 size={32} />
       </div>
-      <h4 className="text-base font-bold text-slate-100">
+      <h4 className="text-base font-bold text-slate-900">
         ส่งเรื่องเข้า LINE OA สำเร็จ (#{ticket.id})
       </h4>
-      <p className="text-xs text-zinc-400 mt-1 mb-4">
+      <p className="text-xs text-slate-500 mt-1 mb-4">
         ระบบส่งแจ้งเตือนไปยังทีมวิศวกรและห้องแชท LINE ของคุณแล้ว
       </p>
 
       {ticket.connectorSetOffline && (
-        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs text-left mb-4 flex items-start gap-2">
-          <AlertOctagon size={16} className="shrink-0 mt-0.5" />
+        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs text-left mb-4 flex items-start gap-2">
+          <AlertOctagon size={16} className="shrink-0 mt-0.5 text-rose-500" />
           <div>
             <strong className="block">
               ⚡ ระบบนิรภัยอัตโนมัติทำงานแล้ว (Auto-Safety Cutoff)
@@ -38,14 +38,14 @@ export function IssueSubmittedCard({
         </div>
       )}
 
-      <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 text-left font-mono text-3xs text-emerald-400 mb-5">
+      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-left font-mono text-3xs text-emerald-700 mb-5">
         {ticket.lineNotificationPreview}
       </div>
 
       <button
         type="button"
         onClick={onClose}
-        className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs cursor-pointer"
+        className="w-full py-3 rounded-xl ilife-gradient text-white font-bold text-xs cursor-pointer shadow-sm"
       >
         รับทราบและปิดหน้าต่าง
       </button>
