@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ilifecharge - FAST. CLEAN. ALWAYS ON.",
-    short_name: "ilifecharge",
+    name: "ilife-charger - FAST. CLEAN. ALWAYS ON.",
+    short_name: "ilife-charger",
     description:
       "ilifecharge แอปพลิเคชันชาร์จรถยนต์ไฟฟ้าอัจฉริยะ รองรับ LINE LIFF, ชำระเงิน PromptPay และระบบแจ้งปัญหาผ่าน LINE Official Account",
     start_url: "/",

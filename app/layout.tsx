@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ilifecharge - FAST. CLEAN. ALWAYS ON. | แอปชาร์จรถยนต์ไฟฟ้าอัจฉริยะ",
+  title: "ilife-charger - FAST. CLEAN. ALWAYS ON. | แอปชาร์จรถยนต์ไฟฟ้าอัจฉริยะ",
   description:
-    "ilifecharge แพลตฟอร์มชาร์จรถยนต์ไฟฟ้าอัจฉริยะผ่าน LINE LIFF & PWA ชำระเงิน PromptPay และแจ้งปัญหาผ่าน LINE Official Account",
+    "ilife-charger แพลตฟอร์มชาร์จรถยนต์ไฟฟ้าอัจฉริยะผ่าน LINE LIFF & PWA ชำระเงิน PromptPay และแจ้งปัญหาผ่าน LINE Official Account",
 };
 
 export const viewport: Viewport = {

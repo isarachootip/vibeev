@@ -27,13 +27,13 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/ilifecharge-icon.png"
-              alt="ilifecharge logo"
+              alt="ilife-charger logo"
               className="h-9 w-9 rounded-full shadow-xs shrink-0"
             />
             <div className="flex flex-col leading-none">
               <div className="flex items-center">
                 <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#175a8c]">
-                  ilifecharge
+                  ilife-charger
                 </span>
                 <span className="hidden sm:inline-block ml-2.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#e8f6fd] text-[#0284c7] border border-[#bae6fd]">
                   LINE OA + PWA
@@ -78,7 +78,7 @@ export function MobileAppShell({ children }: { children: React.ReactNode }) {
 
       <footer className="w-full py-6 text-center border-t border-slate-200/80 bg-white text-xs text-slate-500">
         <p>
-          © {new Date().getFullYear()} ilifecharge • FAST. CLEAN. ALWAYS ON. •
+          © {new Date().getFullYear()} ilife-charger • FAST. CLEAN. ALWAYS ON. •
           Connected with LINE ilifecharge
         </p>
       </footer>
