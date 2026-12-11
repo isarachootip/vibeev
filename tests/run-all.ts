@@ -7,6 +7,7 @@ import { lineOaConfigSuite } from "./line-oa-config.test";
 import { lineWebhookSuite } from "./line-webhook.test";
 import { stationRegistrySuite } from "./station-registry.test";
 import { userAuthSuite } from "./user-auth.test";
+import { qrStationParserSuite } from "./qr-station-parser.test";
 
 async function main(): Promise<void> {
   const suites = [
@@ -19,6 +20,7 @@ async function main(): Promise<void> {
     lineWebhookSuite,
     stationRegistrySuite,
     userAuthSuite,
+    qrStationParserSuite,
   ];
   let totalPassed = 0;
   let totalFailed = 0;

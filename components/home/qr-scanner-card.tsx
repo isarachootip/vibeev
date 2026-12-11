@@ -1,12 +1,13 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, QrCode } from "lucide-react";
+import { AlertTriangle, ArrowRight, Camera, QrCode } from "lucide-react";
 
 interface QrScannerCardProps {
   chargerIdInput: string;
   error: string;
   onInputChange: (value: string) => void;
   onSubmit: () => void;
+  onOpenScanner: () => void;
 }
 
 export function QrScannerCard({
@@ -14,6 +15,7 @@ export function QrScannerCard({
   error,
   onInputChange,
   onSubmit,
+  onOpenScanner,
 }: QrScannerCardProps) {
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,9 +38,18 @@ export function QrScannerCard({
           </div>
         </div>
 
+        <button
+          type="button"
+          onClick={onOpenScanner}
+          className="w-full py-3 px-4 rounded-xl bg-[#e8f6fd] hover:bg-[#d5effc] border border-[#249cd4]/50 text-[#0284c7] font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
+        >
+          <Camera size={17} />
+          <span>เปิดกล้องสแกน QR Code</span>
+        </button>
+
         <div className="text-center">
           <span className="text-xs text-slate-500 uppercase tracking-widest font-semibold">
-            ระบุรหัสเครื่องชาร์จ
+            หรือระบุรหัสเครื่องชาร์จ
           </span>
         </div>
 

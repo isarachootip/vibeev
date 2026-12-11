@@ -1,6 +1,6 @@
 "use client";
 
-import { Pencil, Trash2, Zap } from "lucide-react";
+import { Pencil, QrCode, Trash2, Zap } from "lucide-react";
 import type {
   ChargerControlAction,
   ChargingStation,
@@ -19,6 +19,7 @@ interface StationControlListProps {
   ) => void;
   onEditStation: (station: ChargingStation) => void;
   onDeleteStation: (station: ChargingStation) => void;
+  onShowQrStation: (station: ChargingStation) => void;
 }
 
 export function StationControlList({
@@ -29,6 +30,7 @@ export function StationControlList({
   onControlConnector,
   onEditStation,
   onDeleteStation,
+  onShowQrStation,
 }: StationControlListProps) {
   return (
     <div className="lg:col-span-2 flex flex-col gap-6">
@@ -69,6 +71,14 @@ export function StationControlList({
                     <span className="font-mono text-xs font-bold text-white bg-[#d61f8b] px-2.5 py-0.5 rounded-full">
                       {station.id}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => onShowQrStation(station)}
+                      title="ดู / พิมพ์ QR Code ประจำสถานี"
+                      className="p-1.5 rounded-lg bg-[#e8f6fd] hover:bg-[#d1effc] text-[#0284c7] transition-colors cursor-pointer"
+                    >
+                      <QrCode size={14} />
+                    </button>
                     <button
                       type="button"
                       onClick={() => onEditStation(station)}

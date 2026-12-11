@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { Check, Shield, Zap } from "lucide-react";
 import { useStations } from "@/hooks/use-stations";
 import { QrScannerCard } from "@/components/home/qr-scanner-card";
+import { CameraQrScannerModal } from "@/components/home/camera-qr-scanner-modal";
 import { StationDirectoryList } from "@/components/home/station-directory-list";
 
 export default function HomePage() {
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
   const {
     stations,
     chargerIdInput,
@@ -14,8 +17,14 @@ export default function HomePage() {
     fetchStations,
     handleInputChange,
     submitChargerCode,
+    handleQrScanned,
     navigateToStation,
   } = useStations();
+
+  const onQrDetected = (rawPayload: string) => {
+    setIsScannerOpen(false);
+    handleQrScanned(rawPayload);
+  };
 
   return (
     <div className="flex-1 flex flex-col justify-start items-center px-4 py-8 max-w-md mx-auto w-full">
@@ -38,6 +47,7 @@ export default function HomePage() {
         error={error}
         onInputChange={handleInputChange}
         onSubmit={submitChargerCode}
+        onOpenScanner={() => setIsScannerOpen(true)}
       />
 
       <div className="w-full grid grid-cols-2 gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 shadow-xs mb-8">
@@ -59,6 +69,13 @@ export default function HomePage() {
         onRefresh={fetchStations}
         onSelectStation={navigateToStation}
       />
+
+      {isScannerOpen && (
+        <CameraQrScannerModal
+          onDetected={onQrDetected}
+          onClose={() => setIsScannerOpen(false)}
+        />
+      )}
     </div>
   );
 }

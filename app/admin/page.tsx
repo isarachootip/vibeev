@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -7,6 +8,7 @@ import {
   Plus,
   RefreshCw,
 } from "lucide-react";
+import type { ChargingStation } from "@/lib/validations/charger.schema";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
 import { useAdminDashboard } from "@/hooks/use-admin-dashboard";
 import { useStationManagement } from "@/hooks/use-station-management";
@@ -15,6 +17,7 @@ import { AdminLoginGate } from "@/components/admin/admin-login-gate";
 import { AdminKpiGrid } from "@/components/admin/admin-kpi-grid";
 import { StationControlList } from "@/components/admin/station-control-list";
 import { StationFormModal } from "@/components/admin/station-form-modal";
+import { StationQrModal } from "@/components/admin/station-qr-modal";
 import { UserManagementPanel } from "@/components/admin/user-management-panel";
 import { UserFormModal } from "@/components/admin/user-form-modal";
 import { AnalyticsAndOcppPanel } from "@/components/admin/analytics-and-ocpp-panel";
@@ -24,6 +27,7 @@ import { TransactionHistoryTable } from "@/components/admin/transaction-history-
 export default function AdminDashboardPage() {
   const auth = useAdminAuth();
   const dashboard = useAdminDashboard();
+  const [qrStation, setQrStation] = useState<ChargingStation | null>(null);
 
   const stationMgmt = useStationManagement({
     onMutated: dashboard.refreshNow,
@@ -130,6 +134,7 @@ export default function AdminDashboardPage() {
           onControlConnector={dashboard.controlConnector}
           onEditStation={stationMgmt.openEditModal}
           onDeleteStation={stationMgmt.deleteStation}
+          onShowQrStation={setQrStation}
         />
         <AnalyticsAndOcppPanel stations={dashboard.stations} />
       </div>
@@ -173,6 +178,13 @@ export default function AdminDashboardPage() {
           onClose={userMgmt.closeModal}
           onCreate={userMgmt.submitCreate}
           onUpdate={userMgmt.submitUpdate}
+        />
+      )}
+
+      {qrStation && (
+        <StationQrModal
+          station={qrStation}
+          onClose={() => setQrStation(null)}
         />
       )}
     </div>
