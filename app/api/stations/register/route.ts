@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { RegisterStationInputSchema } from "@/lib/validations/station.schema";
 import { chargerService } from "@/lib/services/charger.service";
+import { requireAuth } from "@/lib/api/auth-guard";
 import {
   domainErrorToHttpStatus,
   handleRouteError,
@@ -11,6 +12,9 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request): Promise<NextResponse> {
   try {
+    const auth = requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const parsed = await parseJsonBody(request, RegisterStationInputSchema);
     if (!parsed.ok) {
       return parsed.response;

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { chargerService } from "@/lib/services/charger.service";
+import { requireAuth } from "@/lib/api/auth-guard";
 import { handleRouteError } from "@/lib/api/http-response";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +19,11 @@ export async function GET(): Promise<NextResponse> {
   }
 }
 
-export async function POST(): Promise<NextResponse> {
+export async function POST(request: Request): Promise<NextResponse> {
   try {
+    const auth = requireAuth(request, { requiredRole: "admin" });
+    if (!auth.ok) return auth.response;
+
     const { message } = chargerService.resetSystemToDefaults();
     return NextResponse.json({ success: true, message });
   } catch (error: unknown) {

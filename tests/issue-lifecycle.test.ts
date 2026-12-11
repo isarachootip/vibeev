@@ -55,6 +55,7 @@ function createChargingDb(): DatabaseState {
       },
     ],
     tickets: [],
+    users: [],
   };
 }
 

@@ -6,6 +6,7 @@ import { issueLifecycleSuite } from "./issue-lifecycle.test";
 import { lineOaConfigSuite } from "./line-oa-config.test";
 import { lineWebhookSuite } from "./line-webhook.test";
 import { stationRegistrySuite } from "./station-registry.test";
+import { userAuthSuite } from "./user-auth.test";
 
 async function main(): Promise<void> {
   const suites = [
@@ -17,6 +18,7 @@ async function main(): Promise<void> {
     lineOaConfigSuite,
     lineWebhookSuite,
     stationRegistrySuite,
+    userAuthSuite,
   ];
   let totalPassed = 0;
   let totalFailed = 0;

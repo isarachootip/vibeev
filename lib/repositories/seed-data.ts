@@ -39,5 +39,6 @@ export function createInitialDatabaseState(): DatabaseState {
     stations: structuredClone(SEED_STATIONS),
     sessions: [],
     tickets: [],
+    users: [],
   };
 }

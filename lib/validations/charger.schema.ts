@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { IssueTicketSchema } from "./ticket.schema";
+import { StoredUserSchema } from "./user.schema";
 
 export const ConnectorTypeSchema = z.enum(["CCS2", "Type2", "CHAdeMO"]);
 export type ConnectorType = z.infer<typeof ConnectorTypeSchema>;
@@ -70,6 +71,7 @@ export const DatabaseStateSchema = z.object({
   stations: z.array(ChargingStationSchema),
   sessions: z.array(ChargingSessionSchema),
   tickets: z.array(IssueTicketSchema).optional().default([]),
+  users: z.array(StoredUserSchema).optional().default([]),
 });
 export type DatabaseState = z.infer<typeof DatabaseStateSchema>;
 

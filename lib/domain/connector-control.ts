@@ -59,6 +59,7 @@ export function resetAllStationsAndSessions(
   return {
     sessions: [],
     tickets: [],
+    users: inputState.users,
     stations: inputState.stations.map((station) => ({
       ...station,
       connectors: station.connectors.map((connector) => ({

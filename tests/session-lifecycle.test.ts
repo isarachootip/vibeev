@@ -30,6 +30,7 @@ function createBaseDb(): DatabaseState {
     ],
     sessions: [],
     tickets: [],
+    users: [],
   };
 }
 

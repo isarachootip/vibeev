@@ -50,6 +50,7 @@ function createActiveFixture(
       },
     ],
     tickets: [],
+    users: [],
   };
 }
 

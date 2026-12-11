@@ -4,6 +4,7 @@ import {
   TicketIdParamSchema,
 } from "@/lib/validations/ticket.schema";
 import { chargerService } from "@/lib/services/charger.service";
+import { requireAuth } from "@/lib/api/auth-guard";
 import {
   domainErrorToHttpStatus,
   formatZodIssues,
@@ -20,6 +21,9 @@ export async function POST(
   context: TicketRouteContext
 ): Promise<NextResponse> {
   try {
+    const auth = requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const rawParams = await context.params;
     const paramParsed = TicketIdParamSchema.safeParse(rawParams);
     if (!paramParsed.success) {

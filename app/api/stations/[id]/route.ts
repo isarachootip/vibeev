@@ -4,6 +4,7 @@ import {
   UpdateStationInputSchema,
 } from "@/lib/validations/station.schema";
 import { chargerService } from "@/lib/services/charger.service";
+import { requireAuth } from "@/lib/api/auth-guard";
 import {
   domainErrorToHttpStatus,
   formatZodIssues,
@@ -64,6 +65,9 @@ export async function PUT(
   context: StationRouteContext
 ): Promise<NextResponse> {
   try {
+    const auth = requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const idResult = await parseStationId(context);
     if (!idResult.ok) return idResult.response;
 
@@ -89,10 +93,13 @@ export async function PUT(
 }
 
 export async function DELETE(
-  _request: Request,
+  request: Request,
   context: StationRouteContext
 ): Promise<NextResponse> {
   try {
+    const auth = requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const idResult = await parseStationId(context);
     if (!idResult.ok) return idResult.response;
 
