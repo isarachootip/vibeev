@@ -5,6 +5,11 @@ export interface LineDispatchResult {
   previewMessage: string;
 }
 
+export interface LineQuickReplyOption {
+  label: string;
+  text: string;
+}
+
 export class LineMessagingService {
   private get channelAccessToken(): string {
     return process.env.LINE_CHANNEL_ACCESS_TOKEN ?? "";
@@ -72,9 +77,27 @@ export class LineMessagingService {
     return { dispatchedViaApi: ok, previewMessage: replyText };
   }
 
-  async replyTextMessage(replyToken: string, text: string): Promise<boolean> {
+  async replyTextMessage(
+    replyToken: string,
+    text: string,
+    quickReplyOptions?: readonly LineQuickReplyOption[]
+  ): Promise<boolean> {
     if (!this.channelAccessToken || !replyToken) {
       return false;
+    }
+
+    const messagePayload: Record<string, unknown> = { type: "text", text };
+    if (quickReplyOptions && quickReplyOptions.length > 0) {
+      messagePayload.quickReply = {
+        items: quickReplyOptions.slice(0, 13).map((opt) => ({
+          type: "action",
+          action: {
+            type: "message",
+            label: opt.label.slice(0, 20),
+            text: opt.text,
+          },
+        })),
+      };
     }
 
     try {
@@ -88,7 +111,7 @@ export class LineMessagingService {
           },
           body: JSON.stringify({
             replyToken,
-            messages: [{ type: "text", text }],
+            messages: [messagePayload],
           }),
         }
       );

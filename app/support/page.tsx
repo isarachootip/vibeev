@@ -18,8 +18,8 @@ import { AddLineOaButton } from "@/components/support/add-line-oa-button";
 export default function SupportPage() {
   const [stations, setStations] = useState<ChargingStation[]>([]);
   const [tickets, setTickets] = useState<IssueTicket[]>([]);
-  const [selectedChargerId, setSelectedChargerId] = useState("EV-BKK-001");
-  const [selectedConnectorId, setSelectedConnectorId] = useState("C1");
+  const [selectedChargerId, setSelectedChargerId] = useState("");
+  const [selectedConnectorId, setSelectedConnectorId] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
   const reloadData = async () => {
@@ -78,11 +78,14 @@ export default function SupportPage() {
         <select
           value={selectedChargerId}
           onChange={(e) => {
-            setSelectedChargerId(e.target.value);
-            setSelectedConnectorId("C1");
+            const nextId = e.target.value;
+            const nextStation = stations.find((s) => s.id === nextId);
+            setSelectedChargerId(nextId);
+            setSelectedConnectorId(nextStation?.connectors[0]?.id ?? "");
           }}
           className="w-full py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 mb-3 outline-none focus:bg-white focus:border-[#249cd4]"
         >
+          <option value="">-- กรุณาเลือกสถานีชาร์จก่อนแจ้งปัญหา --</option>
           {stations.map((s) => (
             <option key={s.id} value={s.id}>
               {s.id} — {s.name}
@@ -90,31 +93,37 @@ export default function SupportPage() {
           ))}
         </select>
 
-        {currentStation && (
-          <div className="grid grid-cols-3 gap-2 mb-2">
-            {currentStation.connectors.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setSelectedConnectorId(c.id)}
-                className={`py-2 px-2 rounded-xl border text-2xs font-mono font-bold cursor-pointer transition-all ${
-                  selectedConnectorId === c.id
-                    ? "border-[#249cd4] bg-[#e8f6fd] text-[#0284c7]"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
-                }`}
-              >
-                {c.id} ({c.type})
-              </button>
-            ))}
+        {currentStation ? (
+          <>
+            <div className="grid grid-cols-3 gap-2 mb-3">
+              {currentStation.connectors.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setSelectedConnectorId(c.id)}
+                  className={`py-2 px-2 rounded-xl border text-2xs font-mono font-bold cursor-pointer transition-all ${
+                    selectedConnectorId === c.id
+                      ? "border-[#249cd4] bg-[#e8f6fd] text-[#0284c7]"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                  }`}
+                >
+                  {c.id} ({c.type})
+                </button>
+              ))}
+            </div>
+
+            <LineIssueTrigger
+              chargerId={selectedChargerId}
+              connectorId={selectedConnectorId}
+              buttonLabel="เปิดแบบฟอร์มแจ้งปัญหาผ่าน LINE ilifecharge"
+              onReported={() => void reloadData()}
+            />
+          </>
+        ) : (
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs text-center font-medium">
+            กรุณาเลือกสถานีชาร์จด้านบนก่อนเปิดแบบฟอร์มแจ้งปัญหา
           </div>
         )}
-
-        <LineIssueTrigger
-          chargerId={selectedChargerId}
-          connectorId={selectedConnectorId}
-          buttonLabel="เปิดแบบฟอร์มแจ้งปัญหาผ่าน LINE ilifecharge"
-          onReported={() => void reloadData()}
-        />
       </div>
 
       <div className="flex justify-between items-center mb-3">
