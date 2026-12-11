@@ -10,10 +10,15 @@ import { LineIssueTrigger } from "@/components/support/line-issue-trigger";
 
 interface ChargerPageProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ connector?: string }>;
 }
 
-export default function ChargerPage({ params }: ChargerPageProps) {
+export default function ChargerPage({
+  params,
+  searchParams,
+}: ChargerPageProps) {
   const { id } = use(params);
+  const { connector: preferredConnectorId } = use(searchParams);
   const {
     station,
     selectedConnectorId,
@@ -34,7 +39,7 @@ export default function ChargerPage({ params }: ChargerPageProps) {
     cancelPaymentModal,
     reloadStation,
     goHome,
-  } = useChargerCheckout(id);
+  } = useChargerCheckout(id, preferredConnectorId);
 
   if (isLoading) {
     return (

@@ -20,7 +20,10 @@ const DEFAULT_TARGET_VALUES: Record<TargetType, string> = {
   duration: "30",
 };
 
-export function useChargerCheckout(stationId: string) {
+export function useChargerCheckout(
+  stationId: string,
+  preferredConnectorId?: string
+) {
   const router = useRouter();
   const [station, setStation] = useState<ChargingStation | null>(null);
   const [selectedConnectorId, setSelectedConnectorId] = useState("");
@@ -43,12 +46,20 @@ export function useChargerCheckout(stationId: string) {
         return;
       }
       setStation(found);
-      const firstAvail = found.connectors.find((c) => c.status === "available");
+      const preferred = preferredConnectorId
+        ? found.connectors.find(
+            (c) =>
+              c.id.toUpperCase() === preferredConnectorId.toUpperCase() &&
+              c.status === "available"
+          )
+        : undefined;
+      const firstAvail =
+        preferred ?? found.connectors.find((c) => c.status === "available");
       if (firstAvail) {
         setSelectedConnectorId(firstAvail.id);
       }
     },
-    [stationId]
+    [stationId, preferredConnectorId]
   );
 
   useEffect(() => {

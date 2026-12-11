@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ChargingStation } from "@/lib/validations/charger.schema";
 import { fetchStationsApi } from "@/lib/client/charger-api";
-import { parseStationIdFromQrPayload } from "@/lib/domain/qr-station-parser";
+import { parseQrStationTarget } from "@/lib/domain/qr-station-parser";
 
 export function useStations() {
   const router = useRouter();
@@ -72,19 +72,24 @@ export function useStations() {
 
   const handleQrScanned = useCallback(
     (rawPayload: string) => {
-      const parsedId = parseStationIdFromQrPayload(rawPayload);
-      if (!parsedId) {
+      const target = parseQrStationTarget(rawPayload);
+      if (!target) {
         setError("QR Code นี้ไม่ใช่รหัสสถานีชาร์จในระบบ กรุณาลองใหม่อีกครั้ง");
         return false;
       }
-      const matched = stations.find((s) => s.id.toUpperCase() === parsedId);
+      const matched = stations.find(
+        (s) => s.id.toUpperCase() === target.stationId
+      );
       if (matched) {
         setError("");
-        router.push(`/charger/${matched.id}`);
+        const query = target.connectorId
+          ? `?connector=${encodeURIComponent(target.connectorId)}`
+          : "";
+        router.push(`/charger/${matched.id}${query}`);
         return true;
       }
-      setChargerIdInput(parsedId);
-      setError(`ไม่พบสถานีรหัส ${parsedId} ในระบบ กรุณาตรวจสอบอีกครั้ง`);
+      setChargerIdInput(target.stationId);
+      setError(`ไม่พบสถานีรหัส ${target.stationId} ในระบบ กรุณาตรวจสอบอีกครั้ง`);
       return false;
     },
     [router, stations]
