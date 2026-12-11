@@ -1,10 +1,15 @@
 import type {
   ChargerControlInput,
   ChargingSession,
+  ChargingStation,
   CreatePaymentInput,
   DatabaseState,
   SessionAction,
 } from "../validations/charger.schema";
+import type {
+  RegisterStationInput,
+  UpdateStationInput,
+} from "../validations/station.schema";
 import type {
   CreateTicketInput,
   IssueTicket,
@@ -24,6 +29,11 @@ import {
   createIssueTicketInState,
   resolveIssueTicketInState,
 } from "../domain/issue-lifecycle";
+import {
+  deleteStationInState,
+  registerStationInState,
+  updateStationInState,
+} from "../domain/station-registry";
 import {
   defaultChargerRepository,
   type ChargerRepository,
@@ -124,6 +134,59 @@ export class ChargerService {
     if (result.ok) {
       this.repository.writeState(result.state);
       await lineMessagingService.sendTicketResolvedReply(result.data);
+    }
+    return result;
+  }
+
+  getStationById(
+    stationId: string,
+    now: Date = new Date()
+  ): DomainResult<ChargingStation> {
+    const state = this.readAndTickState(now);
+    const station = state.stations.find((s) => s.id === stationId);
+    if (!station) {
+      return {
+        ok: false,
+        code: "NOT_FOUND",
+        error: `ไม่พบสถานีชาร์จรหัส ${stationId}`,
+      };
+    }
+    return { ok: true, data: station, state };
+  }
+
+  registerStation(
+    input: RegisterStationInput,
+    now: Date = new Date()
+  ): DomainResult<ChargingStation> {
+    const state = this.readAndTickState(now);
+    const result = registerStationInState(state, input);
+    if (result.ok) {
+      this.repository.writeState(result.state);
+    }
+    return result;
+  }
+
+  updateStation(
+    stationId: string,
+    input: UpdateStationInput,
+    now: Date = new Date()
+  ): DomainResult<ChargingStation> {
+    const state = this.readAndTickState(now);
+    const result = updateStationInState(state, stationId, input);
+    if (result.ok) {
+      this.repository.writeState(result.state);
+    }
+    return result;
+  }
+
+  deleteStation(
+    stationId: string,
+    now: Date = new Date()
+  ): DomainResult<{ message: string; deletedId: string }> {
+    const state = this.readAndTickState(now);
+    const result = deleteStationInState(state, stationId);
+    if (result.ok) {
+      this.repository.writeState(result.state);
     }
     return result;
   }

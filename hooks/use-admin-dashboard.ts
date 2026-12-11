@@ -168,6 +168,17 @@ export function useAdminDashboard() {
     [stations, sessions]
   );
 
+  const notifySuccess = useCallback((message: string) => {
+    setError("");
+    setSuccessMsg(message);
+    setTimeout(() => setSuccessMsg(""), 3000);
+  }, []);
+
+  const notifyError = useCallback((message: string) => {
+    setSuccessMsg("");
+    setError(message);
+  }, []);
+
   return {
     stations,
     sessions,
@@ -177,6 +188,9 @@ export function useAdminDashboard() {
     isActioning,
     error,
     successMsg,
+    refreshNow,
+    notifySuccess,
+    notifyError,
     controlConnector,
     resolveTicket,
     resetDatabase,

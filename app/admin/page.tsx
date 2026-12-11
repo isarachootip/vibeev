@@ -1,9 +1,11 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, RefreshCw } from "lucide-react";
+import { AlertCircle, CheckCircle2, Plus, RefreshCw } from "lucide-react";
 import { useAdminDashboard } from "@/hooks/use-admin-dashboard";
+import { useStationManagement } from "@/hooks/use-station-management";
 import { AdminKpiGrid } from "@/components/admin/admin-kpi-grid";
 import { StationControlList } from "@/components/admin/station-control-list";
+import { StationFormModal } from "@/components/admin/station-form-modal";
 import { AnalyticsAndOcppPanel } from "@/components/admin/analytics-and-ocpp-panel";
 import { IssueTicketsPanel } from "@/components/admin/issue-tickets-panel";
 import { TransactionHistoryTable } from "@/components/admin/transaction-history-table";
@@ -18,10 +20,19 @@ export default function AdminDashboardPage() {
     isActioning,
     error,
     successMsg,
+    refreshNow,
+    notifySuccess,
+    notifyError,
     controlConnector,
     resolveTicket,
     resetDatabase,
   } = useAdminDashboard();
+
+  const stationMgmt = useStationManagement({
+    onMutated: refreshNow,
+    onSuccess: notifySuccess,
+    onError: notifyError,
+  });
 
   return (
     <div className="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
@@ -37,11 +48,20 @@ export default function AdminDashboardPage() {
           </h1>
           <p className="text-sm text-slate-600 mt-1">
             ยินดีต้อนรับท่านประธาน (President) ติดตามสถานะรายได้ ปริมาณไฟฟ้า
-            ควบคุมเครื่องชาร์จ และจัดการเคสแจ้งซ่อมจาก LINE OA ในหน้าจอเดียว
+            ลงทะเบียนและควบคุมเครื่องชาร์จ รวมถึงจัดการเคสแจ้งซ่อมในหน้าจอเดียว
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={stationMgmt.openCreateModal}
+            className="px-4 py-2 text-xs font-bold rounded-xl ilife-gradient text-white hover:opacity-95 transition-all cursor-pointer flex items-center gap-1.5 shadow-xs"
+          >
+            <Plus size={15} />
+            <span>ลงทะเบียนสถานีใหม่</span>
+          </button>
+
           <button
             type="button"
             onClick={resetDatabase}
@@ -74,7 +94,10 @@ export default function AdminDashboardPage() {
           stations={stations}
           isLoading={isLoading}
           isActioning={isActioning}
+          deletingStationId={stationMgmt.deletingStationId}
           onControlConnector={controlConnector}
+          onEditStation={stationMgmt.openEditModal}
+          onDeleteStation={stationMgmt.deleteStation}
         />
         <AnalyticsAndOcppPanel stations={stations} />
       </div>
@@ -86,6 +109,17 @@ export default function AdminDashboardPage() {
       />
 
       <TransactionHistoryTable sessions={sessions} />
+
+      {stationMgmt.isModalOpen && (
+        <StationFormModal
+          key={stationMgmt.editingStation?.id ?? "new-station"}
+          editingStation={stationMgmt.editingStation}
+          isSubmitting={stationMgmt.isSubmitting}
+          onClose={stationMgmt.closeModal}
+          onCreate={stationMgmt.submitCreate}
+          onUpdate={stationMgmt.submitUpdate}
+        />
+      )}
     </div>
   );
 }
